@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mission In New York</title>
+<meta name="claude:search" content="Mission In New York, a level for SuperTux 2 that plays right in the page. Press Start, then use the touch buttons or a keyboard. Tux, a warrior with a red headband, jumps from a roof down to the street in New York at night, gets past small window robots and falling error messages, and fights the Windows Boss, a robot who throws screwdrivers and ends with a blue screen. A jump-and-run boss fight, like an old Mario game.">
+<style>
+:root{--night:#12132a;--brick:#8a2f3c;--paper:#f0ecf6;--taxi:#f6bd3a;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--night);color:var(--paper);font:16px/1.45 system-ui,sans-serif;display:flex;flex-direction:column;overflow:hidden;overscroll-behavior:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+button{font:600 18px/1.1 system-ui,sans-serif;border:0;border-radius:10px;background:#343a63;color:var(--paper);min-height:44px;cursor:pointer;touch-action:none;-webkit-tap-highlight-color:transparent}
+button:focus-visible,canvas:focus-visible{outline:3px solid var(--taxi);outline-offset:-3px}
+[hidden]{display:none!important}
+#screen{flex:1 1 auto;min-height:0;position:relative;background:#000}
+canvas{position:absolute;inset:0;width:100%!important;height:100%!important;object-fit:contain;outline:0;touch-action:none}
+#front{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:24px;text-align:center;background:linear-gradient(#12132a80,#12132ae6)}
+h1{font-size:clamp(32px,8vw,52px);line-height:1.05;margin:0;text-wrap:balance}
+#front p{margin:0;max-width:40ch}
+#start{background:var(--taxi);color:#241a10;font-size:24px;min-height:62px;padding:0 44px}
+#start:disabled{opacity:.6}
+#front #credit{font-size:14px;max-width:46ch;margin-top:8px}#credit a{color:var(--taxi);display:inline-block;padding:4px 0}
+#tip{flex:none;margin:0;padding:8px 16px;font-size:15px;text-align:center}
+#pad{flex:none;display:grid;grid-template-columns:1fr 1fr 14px 1.5fr;gap:8px;padding:4px 12px 8px}
+#pad button{font-size:26px;height:92px}#pad #jump{background:var(--brick);font-size:22px}
+#pad button.on{background:var(--taxi);color:#241a10}
+#tools{flex:none;display:flex;gap:8px;padding:0 12px 10px}
+#tools button{flex:1;background:transparent;box-shadow:inset 0 0 0 1px #59608f;font-size:15px}
+body:not(.on) :is(#tip,#pad,#tools){display:none}
+@media(pointer:fine){#pad{display:none}}
+@media(pointer:coarse) and (orientation:landscape){#tip,#tools{display:none!important}#pad{position:absolute;inset:auto 0 0 0;pointer-events:none;grid-template-columns:84px 84px 1fr 130px}#pad button{pointer-events:auto;opacity:.75;height:76px}}
+</style>
+</head>
+<body>
+<div id="screen"><canvas id="canvas" tabindex="0" aria-label="The game"></canvas>
+<div id="front"><h1>Mission In New York</h1><p id="say" role="status">Getting the game…</p><button id="start" disabled>Start</button><p id="credit">Inspired by the animation <a href="https://vimeo.com/759206" target="_blank" rel="noopener">Killer Tux</a> by Čeněk Štrichel (2008). Fan-made, shared with his permission.<br>Music: Marek Moeckel, from SuperTux (CC BY-SA / GPL 2+).<br>Game: <a href="https://github.com/SuperTux/supertux" target="_blank" rel="noopener">SuperTux 0.7.0.1</a> by the SuperTux Team, GPL 3</p></div></div>
+<p id="tip">Red light on the ground: move away. Screwdriver: jump as it reaches you. Boss repairing himself: jump on him.</p>
+<div id="pad"><button data-k="ArrowLeft" aria-label="Left">◀</button><button data-k="ArrowRight" aria-label="Right">▶</button><button id="jump" data-k="Space" style="grid-column:4">Jump</button></div>
+<div id="tools"><button id="esc">Skip / Menu</button><button id="again">Play again</button></div>
+<script>
+// The real SuperTux 2 (supertux2.wasm) with the level Mission In New York. game.data holds the game, its pictures, sounds and the level
+const $ = s => document.querySelector(s), canvas = $('#canvas'), say = t => { $('#say').textContent = t }, DATA = '/home/claude/wasm/b/st/data/', HOME = '/home/web_user/.local/share/supertux2/'
+for (const n of ['loadFiles', 'saveFiles', 'setAutofit', 'setResolution', 'xhr']) window['supertux_' + n] = () => {}; window.supertux2_syncfs = () => {}; window.supertux_onready = () => {}; window.supertux2_ispersistent = () => false; window.supertux_download = () => {}
+const get = async (f, unzip) => { const r = await fetch(f); if (!r.ok) throw new Error('answer ' + r.status); return new Uint8Array(await new Response(unzip ? r.body.pipeThrough(new DecompressionStream('gzip')) : r.body).arrayBuffer()) }
+const files = get('game.data', true).then(tar => { const o = {}; put({ mkdirTree() {}, writeFile(p, d) { if (p.startsWith(DATA + 'site/')) o[p.slice(DATA.length + 5)] = d } }, tar); return { o, tar } })
+files.then(({ o }) => { $('#front').style.background = `linear-gradient(#12132a80,#12132ae6),url(${URL.createObjectURL(new Blob([o['poster.jpg']], { type: 'image/jpeg' }))}) center/cover`; say('Jump from the roof. Find the Windows Boss.'); $('#start').disabled = false }, e => say('The game could not be loaded (' + e.message + '). Check your connection and open this page again.'))
+function put(fs, t) { const s = (a, n) => { let r = ''; for (let i = a; i < a + n && t[i]; i++) r += String.fromCharCode(t[i]); return r }   // unpacks the tar file
+  for (let p = 0; p + 512 <= t.length && t[p];) { const size = parseInt(s(p + 124, 12), 8) || 0, pre = s(p + 345, 155), name = ((pre ? pre + '/' : '') + s(p, 100)).replace(/^\.\//, ''), dir = t[p + 156] === 53
+    if (name) { const at = DATA + name; fs.mkdirTree(dir ? at : at.slice(0, at.lastIndexOf('/'))); if (!dir) fs.writeFile(at, t.subarray(p + 512, p + 512 + size)) } p += 512 + (size + 511 & ~511) } }
+let running = false, done = false
+const watch = t => { console.log(t); if (/MISSION DONE/.test(t)) { done = true; setTimeout(over, 1500) } }
+function over() { if (!running) return; running = false; $('#front').hidden = false; document.body.classList.remove('on'); say(done ? 'Mission complete!' : 'The game closed.'); const b = $('#start'); b.disabled = false; b.textContent = 'Play again'; b.onclick = () => location.reload() }
+addEventListener('error', e => { if (running && /null function|unreachable|memory|Abort/i.test(e.message)) over() })
+$('#start').onclick = async () => {
+  running = true
+  $('#start').disabled = true; say('Starting…'); document.body.classList.add('on'); const { o, tar } = await files, wasm = o['supertux2.wasm']; await new Promise(r => requestAnimationFrame(r))
+  const b = $('#screen').getBoundingClientRect(), H = Math.round(Math.max(480, Math.min(640, 800 * b.height / b.width))), W = Math.round(Math.max(640, Math.min(1100, H * b.width / b.height)))
+  window.Module = { canvas, wasmBinary: wasm, print: watch, printErr: watch, onAbort: over,
+    preRun: [() => { const fs = Module.FS || FS; put(fs, tar); fs.writeFile('/supertux2', ''); fs.chmod('/supertux2', 0o777); fs.symlink('/supertux2', '/proc/self/exe'); fs.mkdirTree('/mission/levels/mission-ny'); fs.writeFile('/mission/levels/mission-ny/mission.stl', fs.readFile(DATA + 'levels/mission-ny/mission.stl')); fs.mkdirTree(HOME)
+      fs.writeFile(HOME + 'config', `(supertux-config (video (fullscreen #f) (video "sdl") (vsync 1) (window_width ${W}) (window_height ${H}) (window_resizable #f) (aspect_width 0) (aspect_height 0) (magnification 0)) (audio (sound_enabled #t) (music_enabled #t)))`) }] }
+  const s = document.createElement('script'); s.src = URL.createObjectURL(new Blob([o['supertux2.js']], { type: 'text/javascript' })); s.onerror = () => say('The game could not be started.'); document.body.append(s); $('#front').hidden = true; canvas.focus({ preventScroll: true }) }
+// touch buttons press the real keys
+const KEYS = { ArrowLeft: 37, ArrowRight: 39, Space: 32, Escape: 27 }
+function key(type, code) { const k = code === 'Space' ? ' ' : code, e = new KeyboardEvent(type, { key: k, code, bubbles: true, cancelable: true, keyCode: KEYS[code], which: KEYS[code] }); if (e.keyCode !== KEYS[code]) for (const n of ['keyCode', 'which']) Object.defineProperty(e, n, { value: KEYS[code] }); canvas.dispatchEvent(e) }
+const held = new Map(), let_go = id => { const c = held.get(id); if (!c) return; held.delete(id); if (![...held.values()].includes(c)) { key('keyup', c); $(`[data-k=${c}]`).classList.remove('on') } }
+const hold = (id, b) => { if (held.get(id) === b?.dataset.k) return; let_go(id); if (b) { held.set(id, b.dataset.k); b.classList.add('on'); key('keydown', b.dataset.k) } }
+$('#pad').addEventListener('pointerdown', e => { const b = e.target.closest('button'); if (b) { e.preventDefault(); $('#pad').setPointerCapture(e.pointerId); hold(e.pointerId, b) } })
+$('#pad').addEventListener('pointermove', e => { if (held.has(e.pointerId)) { const b = document.elementFromPoint(e.clientX, e.clientY)?.closest('#pad button'); if (b) hold(e.pointerId, b) } })
+for (const n of ['pointerup', 'pointercancel']) $('#pad').addEventListener(n, e => let_go(e.pointerId)); addEventListener('blur', () => { for (const id of [...held.keys()]) let_go(id) }); addEventListener('contextmenu', e => e.preventDefault())
+const tap = c => { key('keydown', c); setTimeout(() => key('keyup', c), 120) }
+$('#esc').onclick = () => { tap('Escape'); canvas.focus({ preventScroll: true }) }; $('#again').onclick = () => location.reload()
+</script>
+</body>
+</html>

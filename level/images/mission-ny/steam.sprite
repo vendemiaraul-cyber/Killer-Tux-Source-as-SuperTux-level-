@@ -1,0 +1,3 @@
+(supertux-sprite
+  (action (name "default") (fps 9) (images "steam-0.png" "steam-1.png" "steam-2.png" "steam-3.png" "steam-4.png" "steam-5.png" "steam-6.png" "steam-7.png"))
+)

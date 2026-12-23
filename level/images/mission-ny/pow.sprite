@@ -1,0 +1,4 @@
+(supertux-sprite
+  (action (name "default") (fps 12)
+    (images "pow-0.png" "pow-1.png" "pow-2.png"))
+)

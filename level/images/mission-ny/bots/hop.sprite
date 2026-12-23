@@ -1,0 +1,12 @@
+(supertux-sprite
+  (action (name "left") (hitbox 8 10 32 32) (fps 20) (images "jump-0.png" "jump-1.png" "jump-2.png" "jump-3.png" "jump-4.png" "jump-5.png" "jump-6.png" "jump-7.png" "jump-7.png" "jump-7.png" "jump-7.png" "jump-7.png"))
+  (action (name "right") (hitbox 8 10 32 32) (fps 20) (mirror-action "left"))
+  (action (name "squished-left") (hitbox 8 13 32 32) (fps 10) (images "snowball-squished.png"))
+  (action (name "squished-right") (hitbox 8 13 32 32) (fps 10) (images "snowball-squished.png"))
+  (action (name "melting") (hitbox 8 13 32 32) (fps 10) (images "snowball-squished.png"))
+  (action (name "ground-melting") (hitbox 8 13 32 32) (fps 10) (images "snowball-squished.png"))
+  (action (name "left-down") (hitbox 8 10 32 32) (fps 30) (loops 1) (images "jump-7.png" "bounce-0.png" "bounce-1.png" "bounce-2.png"))
+  (action (name "right-down") (hitbox 8 10 32 32) (fps 30) (loops 1) (mirror-action "left-down"))
+  (action (name "left-up") (hitbox 8 10 32 32) (fps 30) (loops 1) (images "bounce-2.png" "bounce-2.png" "bounce-1.png" "bounce-0.png" "jump-7.png"))
+  (action (name "right-up") (hitbox 8 10 32 32) (fps 30) (loops 1) (mirror-action "left-up"))
+)

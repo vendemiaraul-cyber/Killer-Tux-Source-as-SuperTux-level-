@@ -1,0 +1,5 @@
+(supertux-sprite
+  (action (name "default") (fps 12) (images "wave-0.png" "wave-1.png" "wave-2.png" "wave-3.png"))
+  (action (name "right") (fps 12) (images "wave-0.png" "wave-1.png" "wave-2.png" "wave-3.png"))
+  (action (name "left") (fps 12) (mirror-action "right"))
+)

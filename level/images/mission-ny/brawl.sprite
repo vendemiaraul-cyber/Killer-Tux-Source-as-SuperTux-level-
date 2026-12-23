@@ -1,0 +1,4 @@
+(supertux-sprite
+  (action (name "default") (fps 11)
+    (images "cut/brawl-0.png" "cut/brawl-1.png" "cut/brawl-2.png" "cut/brawl-3.png" "cut/brawl-4.png" "cut/brawl-5.png"))
+)

@@ -1,0 +1,4 @@
+(supertux-sprite
+  (action (name "default") (fps 18)
+    (images "driver-0.png" "driver-1.png" "driver-2.png" "driver-3.png" "driver-4.png" "driver-5.png" "driver-6.png" "driver-7.png"))
+)

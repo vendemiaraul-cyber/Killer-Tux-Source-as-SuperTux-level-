@@ -1,0 +1,8 @@
+(supertux-sprite
+  (action (name "left") (hitbox 8 8 32 32) (fps 20) (images "flying_snowball-0.png" "flying_snowball-1.png" "flying_snowball-2.png" "flying_snowball-3.png"))
+  (action (name "right") (hitbox 8 8 32 32) (fps 20) (mirror-action "left"))
+  (action (name "squished-left") (hitbox 8 8 32 32) (fps 10) (images "flying-squished.png"))
+  (action (name "squished-right") (hitbox 8 8 32 32) (fps 10) (images "flying-squished.png"))
+  (action (name "melting") (hitbox 8 8 32 32) (fps 10) (images "flying-squished.png"))
+  (action (name "ground-melting") (hitbox 8 8 32 32) (fps 10) (images "flying-squished.png"))
+)

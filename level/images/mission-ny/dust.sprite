@@ -1,0 +1,4 @@
+(supertux-sprite
+  (action (name "default") (fps 16) (loops 1) (images "dust-0.png" "dust-1.png" "dust-2.png" "dust-3.png" "dust-4.png" "dust-5.png" "dust-6.png"))
+  (action (name "boom") (fps 14) (loops 1) (images "dust-0.png" "dust-1.png" "dust-2.png" "dust-3.png" "dust-4.png" "dust-5.png" "dust-6.png"))
+)

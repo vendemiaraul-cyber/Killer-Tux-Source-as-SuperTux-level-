@@ -1,0 +1,10 @@
+(supertux-sprite
+  (action (name "default") (fps 10)
+    (images "boss/fall-0.png"))
+  (action (name "go") (fps 14) (loops 1)
+    (images "boss/fall-0.png" "boss/fall-1.png" "boss/fall-2.png" "boss/fall-3.png" "boss/fall-4.png" "boss/fall-5.png" "boss/fall-6.png" "boss/fall-7.png"))
+  (action (name "flat") (fps 10)
+    (images "boss/fall-7.png"))
+  (action (name "go-l") (fps 14) (loops 1) (mirror-action "go"))
+  (action (name "flat-l") (mirror-action "flat"))
+)
