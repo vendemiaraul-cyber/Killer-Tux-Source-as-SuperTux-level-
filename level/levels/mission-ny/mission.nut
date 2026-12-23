@@ -203,7 +203,7 @@ function big_jump()
   }
   // the music starts when he lands
   CUT.enable_gravity(false); go(CUT, 0, 0); x = CUT.get_x() + 50; if (x < 1450) x = 1552; CUT.set_pos(x - 50, G - 98); CUT.set_action("crouch");      // 1552: when the scene is skipped
-  play_music("/music/antarctic/bossattack.music"); play_sound("sounds/explosion.wav"); dust(x); CRACK.set_pos(x - 100, G - 6); CRACK.set_visible(true);
+  play_music("/music/mission-ny/fight.music"); play_sound("sounds/explosion.wav"); dust(x); CRACK.set_pos(x - 100, G - 6); CRACK.set_visible(true);
   Tux.set_pos(x - 16, G - 64);
   for (local i = 0; i < 45; i += 1) { wait(0.02); cam_to(x, G - 60, 0.25); if (i < 24) Camera.set_pos(camx, camy + (i % 4 < 2 ? -1 : 1) * (24 - i) * 0.7); }
   CUT.set_action("stand-right"); wait(0.25);
@@ -225,7 +225,7 @@ function mission()
     while (tx() < EDGE - 76) { wait(0.02); n += 1; if (n == 220) Text.fade_out(1); }
     if (n < 220) Text.fade_out(0.3);
     big_jump();
-  } else { wait(0.4); play_music("/music/antarctic/bossattack.music"); }      // after a restart, once the game has put its own music on
+  } else { wait(0.4); play_music("/music/mission-ny/fight.music"); }      // after a restart, once the game has put its own music on
 
   // the street. Error messages rain down on the second half
   while (tx() < 4540) { wait(0.02); errors = tx() > 3240 && tx() < 4080; errors_tick(); }
@@ -306,11 +306,11 @@ function ending()
   // Tux is still here
   CUT.set_action(out > 0 ? "up-right" : "up-left", 1); wait(1.7);
   hide(CUT); Tux.set_pos(x - 16, G - 64); Tux.set_dir(out < 0); Tux.set_visible(true); 
-  play_music("/music/misc/credits.music"); Tux.do_cheer();
+  play_music("/music/mission-ny/end.music"); Tux.do_cheer();
   Text.set_text("MISSION COMPLETE"); Text.fade_in(0.3); wait(3.2); Text.fade_out(0.2); wait(0.3);
   // the credits
   BLUE.set_pos(Camera.get_x() - 60, Camera.get_y() - 60); BLUE.set_visible(true); Tux.set_visible(false); Text.set_anchor_point(4); Text.set_anchor_offset(0, 0); Text.set_centered(true); Text.set_visible(false); end_cutscene(); Effect.four_to_three(0.01); wait(0.1);
-  foreach (s in ["Based on the animation\nKILLER TUX\nby Čeněk Štrichel", "Robot, alley and Tux's outfit\nredrawn from his film\nwith his permission", "Music\nMAREK MOECKEL\nfrom SuperTux", "Game\nSUPERTUX\nby the SuperTux Team"]) { Text.set_text(s); Text.fade_in(0.15); wait(2.3); Text.fade_out(0.15); wait(0.25); }
+  foreach (s in ["Based on the animation\nKILLER TUX\nby Čeněk Štrichel", "Robot, alley and Tux's outfit\nredrawn from his film\nwith his permission", "Music from FREEDOOM\nLola \"BlueWorrior\" Harvey\nKorp, Stratos", "Game\nSUPERTUX\nby the SuperTux Team"]) { Text.set_text(s); Text.fade_in(0.15); wait(2.3); Text.fade_out(0.15); wait(0.25); }
   Effect.fade_out(0.6); wait(0.8);
   print("MISSION DONE\n");
   Level.finish(true);

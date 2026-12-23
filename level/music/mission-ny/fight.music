@@ -1,0 +1,1 @@
+(supertux-music (file "fight.ogg") (title "Syntax Error") (authors "Lola \"BlueWorrior\" Harvey") (license "BSD-3-Clause, from Freedoom") (loop-begin 4.0000) (loop-at 124.0000))

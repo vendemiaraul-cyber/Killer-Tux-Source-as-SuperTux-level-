@@ -1,6 +1,6 @@
 (supertux-level (version 3) (name "Mission In New York") (author "BelgiumPegman") (license "GPL 2+ / CC-by-sa 3.0")
 (sector (name "main") (init-script "import(\"levels/mission-ny/mission.nut\"); mission();")
-(ambient-light (color 1 1 1)) (camera (name "Camera") (mode "normal")) (music (file "/music/antarctic/voc-dark.music"))
+(ambient-light (color 1 1 1)) (camera (name "Camera") (mode "normal")) (music (file "/music/mission-ny/roof.music"))
 (gradient (top_color 0.04 0.05 0.15) (bottom_color 0.38 0.26 0.42) (z-pos -300))
 (background (image "images/mission-ny/moonsky.png") (speed 0.03) (speed-y 0) (alignment "top") (z-pos -295))
 (background (image "images/mission-ny/far.png") (speed 0.14) (speed-y 0.10) (alignment "bottom") (scroll-offset-y -60) (z-pos -290))

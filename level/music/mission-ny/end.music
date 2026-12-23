@@ -1,0 +1,1 @@
+(supertux-music (file "end.ogg") (title "YOU LIVE!!!!") (authors "Stratos") (license "BSD-3-Clause, from Freedoom") (loop-begin 4.0000) (loop-at 78.6480))
