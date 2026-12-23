@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Mission In New York</title>
-<meta name="claude:search" content="Mission In New York, a level for SuperTux 2 that plays right in the page. Press Start, then use the touch buttons or a keyboard. Tux, a warrior with a brown headband and two swords, jumps from a roof down to the street in New York at night, gets past small window robots and falling error messages, and fights the Windows Boss, a one-eyed robot who throws screwdrivers and ends with a blue screen. A jump-and-run boss fight, like an old Mario game.">
+<title>Killer Tux: Mission In New York</title>
+<meta name="claude:search" content="Killer Tux: Mission In New York, a fan-made game built on SuperTux that plays right in the page. Press Start, then use the touch buttons or a keyboard. Tux, a warrior with a brown headband and two swords, jumps from a roof down to the street in New York at night, gets past small window robots and falling error messages, and fights the Windows Boss, a one-eyed robot who throws screwdrivers and ends with a blue screen. A jump-and-run boss fight, like an old Mario game.">
 <style>
 :root{--night:#12132a;--brick:#8a2f3c;--paper:#f0ecf6;--taxi:#f6bd3a;color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -17,6 +17,7 @@ button:focus-visible,canvas:focus-visible{outline:3px solid var(--taxi);outline-
 canvas{position:absolute;inset:0;width:100%!important;height:100%!important;object-fit:contain;outline:0;touch-action:none}
 #front{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:24px;text-align:center;background:linear-gradient(#12132a80,#12132ae6)}
 h1{font-size:clamp(32px,8vw,52px);line-height:1.05;margin:0;text-wrap:balance}
+h1 small{display:block;font-size:.5em;font-weight:600;margin-top:8px;color:var(--taxi)}
 #front p{margin:0;max-width:40ch}
 #start{background:var(--taxi);color:#241a10;font-size:24px;min-height:62px;padding:0 44px}
 #start:disabled{opacity:.6}
@@ -34,12 +35,12 @@ body:not(.on) :is(#tip,#pad,#tools){display:none}
 </head>
 <body>
 <div id="screen"><canvas id="canvas" tabindex="0" aria-label="The game"></canvas>
-<div id="front"><h1>Mission In New York</h1><p id="say" role="status">Getting the game…</p><button id="start" disabled>Start</button><p id="credit">Based on the animation <a href="https://vimeo.com/759206" target="_blank" rel="noopener">Killer Tux</a> by Čeněk Štrichel (2008). His robot, his alley and Tux's outfit are redrawn from it, with his permission.<br>Music: Lola "BlueWorrior" Harvey, Korp and Stratos, from <a href="https://freedoom.github.io" target="_blank" rel="noopener">Freedoom</a>.<br>Game: <a href="https://github.com/SuperTux/supertux" target="_blank" rel="noopener">SuperTux 0.7.0.1</a> by the SuperTux Team, GPL 3</p></div></div>
+<div id="front"><h1>Killer Tux<small>Mission In New York</small></h1><p id="say" role="status">Getting the game…</p><button id="start" disabled>Start</button><p id="credit">Based on the animation <a href="https://vimeo.com/759206" target="_blank" rel="noopener">Killer Tux</a> by Čeněk Štrichel (2008). His robot, his alley and Tux's outfit are redrawn from it, with his permission.<br>Music: Lola "BlueWorrior" Harvey, Korp and Stratos, from <a href="https://freedoom.github.io" target="_blank" rel="noopener">Freedoom</a>.<br>Game: <a href="https://github.com/SuperTux/supertux" target="_blank" rel="noopener">SuperTux 0.7.0.1</a> by the SuperTux Team, GPL 3. Killer Tux is a modified version, not made or approved by them. <a href="https://github.com/vendemiaraul-cyber/Killer-Tux-Source-as-SuperTux-level-" target="_blank" rel="noopener">Source and license</a></p></div></div>
 <p id="tip">Red light on the ground: move away. Screwdriver: jump as it reaches you. Boss repairing himself: jump on him.</p>
 <div id="pad"><button data-k="ArrowLeft" aria-label="Left">◀</button><button data-k="ArrowRight" aria-label="Right">▶</button><button id="jump" data-k="Space" style="grid-column:4">Jump</button></div>
 <div id="tools"><button id="esc">Skip / Menu</button><button id="again">Play again</button></div>
 <script>
-// The real SuperTux 2 (supertux2.wasm) with the level Mission In New York. game.data holds the game, its pictures, sounds and the level
+// Killer Tux: the SuperTux engine (supertux2.wasm) with the level Mission In New York. game.data holds the game, its pictures, sounds and the level
 const $ = s => document.querySelector(s), canvas = $('#canvas'), say = t => { $('#say').textContent = t }, DATA = '/home/claude/wasm/b/st/data/', HOME = '/home/web_user/.local/share/supertux2/'
 for (const n of ['loadFiles', 'saveFiles', 'setAutofit', 'setResolution', 'xhr']) window['supertux_' + n] = () => {}; window.supertux2_syncfs = () => {}; window.supertux_onready = () => {}; window.supertux2_ispersistent = () => false; window.supertux_download = () => {}
 const get = async (f, unzip) => { const r = await fetch(f); if (!r.ok) throw new Error('answer ' + r.status); return new Uint8Array(await new Response(unzip ? r.body.pipeThrough(new DecompressionStream('gzip')) : r.body).arrayBuffer()) }
@@ -49,6 +50,8 @@ function put(fs, t) { const s = (a, n) => { let r = ''; for (let i = a; i < a + 
   for (let p = 0; p + 512 <= t.length && t[p];) { const size = parseInt(s(p + 124, 12), 8) || 0, pre = s(p + 345, 155), name = ((pre ? pre + '/' : '') + s(p, 100)).replace(/^\.\//, ''), dir = t[p + 156] === 53
     if (name) { const at = DATA + name; fs.mkdirTree(dir ? at : at.slice(0, at.lastIndexOf('/'))); if (!dir) fs.writeFile(at, t.subarray(p + 512, p + 512 + size)) } p += 512 + (size + 511 & ~511) } }
 let running = false, done = false
+// the engine sets the tab title to its own name: keep ours
+const TITLE = document.title; Object.defineProperty(document, 'title', { get: () => TITLE, set() {} })
 const watch = t => { console.log(t); if (/MISSION DONE/.test(t)) { done = true; setTimeout(over, 1500) } }
 function over() { if (!running) return; running = false; $('#front').hidden = false; document.body.classList.remove('on'); say(done ? 'Mission complete!' : 'The game closed.'); const b = $('#start'); b.disabled = false; b.textContent = 'Play again'; b.onclick = () => location.reload() }
 addEventListener('error', e => { if (running && /null function|unreachable|memory|Abort/i.test(e.message)) over() })

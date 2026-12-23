@@ -310,7 +310,7 @@ function ending()
   Text.set_text("MISSION COMPLETE"); Text.fade_in(0.3); wait(3.2); Text.fade_out(0.2); wait(0.3);
   // the credits
   BLUE.set_pos(Camera.get_x() - 60, Camera.get_y() - 60); BLUE.set_visible(true); Tux.set_visible(false); Text.set_anchor_point(4); Text.set_anchor_offset(0, 0); Text.set_centered(true); Text.set_visible(false); end_cutscene(); Effect.four_to_three(0.01); wait(0.1);
-  foreach (s in ["Based on the animation\nKILLER TUX\nby Čeněk Štrichel", "Robot, alley and Tux's outfit\nredrawn from his film\nwith his permission", "Music from FREEDOOM\nLola \"BlueWorrior\" Harvey\nKorp, Stratos", "Game\nSUPERTUX\nby the SuperTux Team"]) { Text.set_text(s); Text.fade_in(0.15); wait(2.3); Text.fade_out(0.15); wait(0.25); }
+  foreach (s in ["Based on the animation\nKILLER TUX\nby Čeněk Štrichel", "Robot, alley and Tux's outfit\nredrawn from his film\nwith his permission", "Music from FREEDOOM\nLola \"BlueWorrior\" Harvey\nKorp, Stratos", "Built on the game\nSUPERTUX\nby the SuperTux Team"]) { Text.set_text(s); Text.fade_in(0.15); wait(2.3); Text.fade_out(0.15); wait(0.25); }
   Effect.fade_out(0.6); wait(0.8);
   print("MISSION DONE\n");
   Level.finish(true);

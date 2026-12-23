@@ -1,5 +1,5 @@
 (supertux-level-subset
-  (title "Mission In New York")
+  (title "Killer Tux")
   (description "Walk through New York and beat the Windows Boss.")
   (levelset #t)
   (hide-from-contribs #f)
