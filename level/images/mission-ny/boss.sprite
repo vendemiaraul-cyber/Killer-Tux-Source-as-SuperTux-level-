@@ -34,6 +34,5 @@
   (action (name "throw-right") (fps 6) (loops 1) (mirror-action "throw-left"))
   (action (name "bsod-left") (fps 3)
     (images "boss/bsod-0.png" "boss/bsod-1.png"))
-  (action (name "bsod-right") (fps 3)
-    (images "boss/bsod-0.png" "boss/bsod-1.png"))
+  (action (name "bsod-right") (fps 3) (mirror-action "bsod-left"))
 )
